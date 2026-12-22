@@ -274,7 +274,7 @@ a:hover {
   gap: 0.6rem;
 }
 
-.social-link {
+.hero-link {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -287,10 +287,24 @@ a:hover {
   transition: all 0.2s;
 }
 
-.social-link:hover {
+.hero-link:hover {
   border-color: var(--mauve);
   color: var(--mauve);
   text-decoration: none;
+}
+
+.hero-social .social-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  filter: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .section-title {

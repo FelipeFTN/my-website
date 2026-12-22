@@ -2,6 +2,11 @@
 
 use dioxus::prelude::*;
 
+static GITHUB_ICON: Asset = asset!("/assets/github.svg");
+static EMAIL_ICON: Asset = asset!("/assets/email.svg");
+static INSTAGRAM_ICON: Asset = asset!("/assets/instagram.svg");
+static ELEMENT_ICON: Asset = asset!("/assets/element.svg");
+
 #[component]
 pub fn About() -> Element {
     rsx! {
@@ -21,27 +26,31 @@ pub fn About() -> Element {
                             href: "https://github.com/FelipeFTN",
                             target: "_blank",
                             rel: "noopener noreferrer",
-                            class: "social-link",
-                            "⌥ GitHub"
+                            class: "hero-link",
+                            span { class: "social-icon", style: "mask-image: url({GITHUB_ICON}); -webkit-mask-image: url({GITHUB_ICON});" }
+                            "GitHub"
                         }
                         a {
                             href: "mailto:FelipeFTN@protonmail.com",
-                            class: "social-link",
-                            "✉ Email"
+                            class: "hero-link",
+                            span { class: "social-icon", style: "mask-image: url({EMAIL_ICON}); -webkit-mask-image: url({EMAIL_ICON});" }
+                            "Email"
                         }
                         a {
                             href: "https://instagram.com/_felipeftn",
                             target: "_blank",
                             rel: "noopener noreferrer",
-                            class: "social-link",
-                            "◈ Instagram"
+                            class: "hero-link",
+                            span { class: "social-icon", style: "mask-image: url({INSTAGRAM_ICON}); -webkit-mask-image: url({INSTAGRAM_ICON});" }
+                            "Instagram"
                         }
                         a {
                             href: "https://matrix.to/#/@felipeftn:matrix.org",
                             target: "_blank",
                             rel: "noopener noreferrer",
-                            class: "social-link",
-                            "⬡ Matrix"
+                            class: "hero-link",
+                            span { class: "social-icon", style: "mask-image: url({ELEMENT_ICON}); -webkit-mask-image: url({ELEMENT_ICON});" }
+                            "Matrix"
                         }
                     }
                 }
