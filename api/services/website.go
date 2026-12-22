@@ -47,10 +47,12 @@ func (self *Website) MyRepositories(ctx context.Context) (repos []models.Reposit
 	for i := 0; i < len(repos); i++ {
 		if repos[i].StargazersCount == 0 && !isPinned(repos[i].Name) {
 			repos = remove(repos, i)
+			i--
 			continue
 		}
 		if repos[i].Language == "" {
 			repos = remove(repos, i)
+			i--
 			continue
 		}
 	}

@@ -1,0 +1,132 @@
+{
+  "message": "Repositories fetched successfully",
+  "status": true,
+  "data": [
+    {
+      "name": "Emoji-Copy",
+      "repo_owner": "FelipeFTN",
+      "description": "😄 Emoji copy is a versatile extension designed to simplify emoji selection and clipboard management.",
+      "stargazers_count": 273,
+      "forks_count": 29,
+      "language": "JavaScript",
+      "html_url": "https://github.com/FelipeFTN/Emoji-Copy"
+    },
+    {
+      "name": "Warfrost",
+      "repo_owner": "FelipeFTN",
+      "description": "Warfrost is a RTS \u0026 Moba multiplayer Game",
+      "stargazers_count": 14,
+      "forks_count": 4,
+      "language": "TypeScript",
+      "html_url": "https://github.com/FelipeFTN/Warfrost"
+    },
+    {
+      "name": "MySecurity",
+      "repo_owner": "FelipeFTN",
+      "description": "Control your computer remotely",
+      "stargazers_count": 6,
+      "forks_count": 0,
+      "language": "C",
+      "html_url": "https://github.com/FelipeFTN/MySecurity"
+    },
+    {
+      "name": "MagnusOrgue",
+      "repo_owner": "FelipeFTN",
+      "description": "A MIDI virtual pipe organ for Android - Releases Soon!",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "language": "Kotlin",
+      "html_url": "https://github.com/FelipeFTN/MagnusOrgue"
+    },
+    {
+      "name": "Game",
+      "repo_owner": "FelipeFTN",
+      "description": "1V1 Speed Game",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "language": "C++",
+      "html_url": "https://github.com/FelipeFTN/Game"
+    },
+    {
+      "name": "MySecret",
+      "repo_owner": "FelipeFTN",
+      "description": "Keep your notes safe!",
+      "stargazers_count": 2,
+      "forks_count": 1,
+      "language": "Ruby",
+      "html_url": "https://github.com/FelipeFTN/MySecret"
+    },
+    {
+      "name": "my-website",
+      "repo_owner": "FelipeFTN",
+      "description": "my personal website (I Hate CSS).",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "language": "Rust",
+      "html_url": "https://github.com/FelipeFTN/my-website"
+    },
+    {
+      "name": "commitgpt",
+      "repo_owner": "FelipeFTN",
+      "description": "CommitGPT is a command-line tool that generates a commit message based on the changes in the git diff, following the conventional commits standard.",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": "Go",
+      "html_url": "https://github.com/FelipeFTN/commitgpt"
+    },
+    {
+      "name": "dotfiles",
+      "repo_owner": "FelipeFTN",
+      "description": "There is no place like ~/ ",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": "Shell",
+      "html_url": "https://github.com/FelipeFTN/dotfiles"
+    },
+    {
+      "name": "TextRPG",
+      "repo_owner": "FelipeFTN",
+      "description": "Creating a Simple Text RPG in Typescript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": "TypeScript",
+      "html_url": "https://github.com/FelipeFTN/TextRPG"
+    },
+    {
+      "name": "ScholaTheologiae",
+      "repo_owner": "FelipeFTN",
+      "description": "Liber et Publicus Catholicae Scientiae Usus Omnibus (pronounced Schola Theologie)",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": "Ruby",
+      "html_url": "https://github.com/FelipeFTN/ScholaTheologiae"
+    },
+    {
+      "name": "GameEngine",
+      "repo_owner": "FelipeFTN",
+      "description": "Cross Platform Game Engine",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "language": "C",
+      "html_url": "https://github.com/FelipeFTN/GameEngine"
+    },
+    {
+      "name": "Kernel",
+      "repo_owner": "FelipeFTN",
+      "description": "A Multithreaded Kernel from Scratch",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "language": "Assembly",
+      "html_url": "https://github.com/FelipeFTN/Kernel"
+    },
+    {
+      "name": "Computer-Science",
+      "repo_owner": "FelipeFTN",
+      "description": "Daily Computer Science Lecture",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "language": "C",
+      "html_url": "https://github.com/FelipeFTN/Computer-Science"
+    }
+  ]
+}

@@ -37,7 +37,7 @@ func (self *Github) ListRepositories(ctx context.Context) ([]models.RepositoryRe
 	}
 
 	// If not, fetch from the API
-	url := fmt.Sprintf("https://api.github.com/users/%s/repos", self.cfg.Github.Username)
+	url := fmt.Sprintf("https://api.github.com/users/%s/repos?per_page=100", self.cfg.Github.Username)
 
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {

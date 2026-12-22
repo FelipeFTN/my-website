@@ -22,16 +22,7 @@ pub fn Repositories() -> Element {
                     MyRepositories {
                         message: "failed to get my repositories".to_string(),
                         status: false,
-                        data: vec![
-                            MyRepositoriesData {
-                                name: "Failed to load".to_string(),
-                                repo_owner: "NoOwner".to_string(),
-                                description: "Failed to get repositories".to_string(),
-                                stargazers_count: 0,
-                                forks_count: 0,
-                                language: "NoLanguage".to_string(),
-                            }
-                        ],
+                        data: vec![],
                     }
                 });
             repositories.set(resp.data);
@@ -50,16 +41,7 @@ pub fn Repositories() -> Element {
                     MyRepositories {
                         message: "failed to get contributed repositories".to_string(),
                         status: false,
-                        data: vec![
-                            MyRepositoriesData {
-                                name: "Failed to load".to_string(),
-                                repo_owner: "NoOwner".to_string(),
-                                description: "Failed to get repositories".to_string(),
-                                stargazers_count: 0,
-                                forks_count: 0,
-                                language: "NoLanguage".to_string(),
-                            }
-                        ],
+                        data: vec![],
                     }
                 });
             contr_repositories.set(resp.data);
