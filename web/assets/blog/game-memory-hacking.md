@@ -1,6 +1,6 @@
 # Cheating the Stack: A Developer's Guide to Game Memory Hacking
 
-Memory hacking — the art of reading and writing another process's memory at runtime — sits at a fascinating intersection of systems programming, reverse engineering, and security research. Whether you're building a cheat for a single-player game or studying how anti-cheat systems work, the underlying concepts are the same. Let's dig in.
+Memory hacking, the art of reading and writing another process's memory at runtime, sits at a fascinating intersection of systems programming, reverse engineering, and security research. Whether you're building a cheat for a single-player game or studying how anti-cheat systems work, the underlying concepts are the same. Let's dig in.
 
 ## What Does Process Memory Look Like?
 
@@ -13,13 +13,13 @@ Every process on a modern OS runs in its own virtual address space. On a 64-bit 
 - **Stack**: call frames, local variables, return addresses (grows downward)
 - **Memory-mapped files**: shared libraries, mmap'd files
 
-When a game stores your health as an integer, that integer lives somewhere in one of these regions — usually the heap (if it's part of a dynamically allocated game object) or the data segment (if it's a global).
+When a game stores your health as an integer, that integer lives somewhere in one of these regions, usually the heap (if it's part of a dynamically allocated game object) or the data segment (if it's a global).
 
 ## How Game Values Are Stored
 
 Simple values like health, ammo, or gold are typically stored as `int32_t` or `float` in C/C++ game engines. The challenge is *finding* them. A 4GB process has over a billion possible 4-byte addresses. That's where memory scanning comes in.
 
-The key insight: if your health is 100, search for all addresses containing the value `100`. Take a hit, now your health is 87 — search again for `87`. Keep narrowing until you have one or a handful of addresses.
+The key insight: if your health is 100, search for all addresses containing the value `100`. Take a hit, now your health is 87, so search again for `87`. Keep narrowing until you have one or a handful of addresses.
 
 ## How Cheat Engine Works (Conceptually)
 
@@ -121,7 +121,7 @@ sudo ./scanner <pid> 100
 
 ## Pointer Chains and Stable Addresses
 
-The addresses you find via scanning are often *dynamic* — they change every time the game restarts because heap allocations are non-deterministic. The solution: **pointer chains**.
+The addresses you find via scanning are often *dynamic*: they change every time the game restarts because heap allocations are non-deterministic. The solution: **pointer chains**.
 
 A pointer chain starts at a **static** address (in the `.data` or `.bss` segment) that holds a pointer. That pointer points to an object, which may have another pointer at some offset, eventually leading to your target value.
 
@@ -131,7 +131,7 @@ object_ptr + 0x40 → nested_ptr
 nested_ptr + 0x8  → health_value
 ```
 
-To find chains: tools like Cheat Engine's pointer scanner do a backwards BFS from your target address through all known pointers. You can implement this yourself by building a reverse pointer map — for every address A containing value V, record `reverse_map[V] = A`.
+To find chains: tools like Cheat Engine's pointer scanner do a backwards BFS from your target address through all known pointers. You can implement this yourself by building a reverse pointer map: for every address A containing value V, record `reverse_map[V] = A`.
 
 ## Anti-Cheat Countermeasures
 
@@ -147,10 +147,10 @@ Modern games take this seriously:
 
 Understanding memory hacking forces you to deeply understand:
 
-- **Virtual memory** — pages, page tables, the TLB, ASLR
-- **ELF/PE formats** — where sections live, how the linker resolves symbols
-- **C++ object layout** — vtables, member offsets, RTTI
-- **OS APIs** — ptrace, /proc filesystem, Windows debug APIs
-- **Concurrency** — games run on multiple threads; you're reading memory concurrently
+- **Virtual memory**: pages, page tables, the TLB, ASLR
+- **ELF/PE formats**: where sections live, how the linker resolves symbols
+- **C++ object layout**: vtables, member offsets, RTTI
+- **OS APIs**: ptrace, /proc filesystem, Windows debug APIs
+- **Concurrency**: games run on multiple threads; you're reading memory concurrently
 
 This knowledge pays dividends when you're writing a memory allocator, debugging a segfault, optimizing cache behavior, or building security-sensitive software. The best way to understand how systems work is to try to break them.

@@ -1,16 +1,16 @@
 # From Silicon to Shell: Hardware & Firmware Hacking Fundamentals
 
-Before software vulnerabilities, before SQL injections, there's hardware. Physical access to a device often bypasses every software security control — and knowing how to exploit that boundary is one of the most powerful skills in a security researcher's toolkit. Let's walk through the fundamentals.
+Before software vulnerabilities, before SQL injections, there's hardware. Physical access to a device often bypasses every software security control, and knowing how to exploit that boundary is one of the most powerful skills in a security researcher's toolkit. Let's walk through the fundamentals.
 
 ## Physical Debug Interfaces
 
 Modern embedded systems almost universally expose debug interfaces during development. Manufacturers often forget (or choose not) to remove them from production hardware.
 
 ### UART (Universal Asynchronous Receiver-Transmitter)
-UART is a simple two-wire serial protocol (TX/RX). It's everywhere — routers, IoT devices, embedded controllers. Finding it:
+UART is a simple two-wire serial protocol (TX/RX). It's everywhere: routers, IoT devices, embedded controllers. Finding it:
 1. Look for a row of 3-4 unpopulated solder pads or through-holes on the PCB
 2. Use a multimeter in continuity mode to find GND
-3. Look for ~3.3V or 5V on a pin at startup — that's VCC
+3. Look for ~3.3V or 5V on a pin at startup, that's VCC
 4. The remaining pins are TX and RX
 5. Use a logic analyzer or oscilloscope to identify the baud rate (typically 115200)
 
@@ -64,17 +64,17 @@ binwalk -E firmware.bin
 find _firmware.bin.extracted/ -name "*.elf" -o -name "busybox"
 ```
 
-Hardcoded credentials are embarrassingly common. Telnet backdoors, default SSH keys, hard-coded API tokens — real CVEs have been filed for all of these found via `strings`.
+Hardcoded credentials are embarrassingly common. Telnet backdoors, default SSH keys, hard-coded API tokens. Real CVEs have been filed for all of these found via `strings`.
 
 ## Reverse Engineering with Ghidra
 
 For compiled ARM/MIPS binaries inside the firmware:
 
-1. Open the binary in Ghidra (NSA's free decompiler — it's excellent)
+1. Open the binary in Ghidra (NSA's free decompiler, and it's excellent)
 2. Let auto-analysis run
 3. Search for interesting strings → cross-reference to functions
-4. Look at authentication routines — how is the admin password validated?
-5. Find `strcmp` calls — are passwords being compared in constant time? (timing attacks)
+4. Look at authentication routines: how is the admin password validated?
+5. Find `strcmp` calls: are passwords being compared in constant time? (timing attacks)
 
 A common find: a function like:
 ```c
@@ -95,7 +95,7 @@ Once you understand the firmware structure, modifications are straightforward:
 4. Reassemble the firmware image (preserve headers/checksums)
 5. Flash back with flashrom or the device's own update mechanism
 
-Many devices have signature verification on their official update path but not on direct flash access — physical access wins again.
+Many devices have signature verification on their official update path but not on direct flash access, so physical access wins again.
 
 ## Real-World Mindset: Generic Router
 
@@ -108,7 +108,7 @@ A typical consumer router investigation:
 6. Grep for credentials, analyze the web interface CGI binaries
 7. Look for command injection in web interface parameters
 
-CVE-2022-27255, CVE-2021-20090, CVE-2019-7192 — countless router CVEs have been found exactly this way.
+CVE-2022-27255, CVE-2021-20090, CVE-2019-7192: countless router CVEs have been found exactly this way.
 
 ## The Bigger Picture
 
@@ -118,4 +118,4 @@ Hardware hacking teaches you:
 - **Embedded systems design**: resource constraints force interesting security trade-offs
 - **Real-world impact**: IoT devices rarely get patched. A router vulnerability from 2015 may still run in millions of homes.
 
-The skills here — reading datasheets, using oscilloscopes, reverse engineering binaries — form a foundation that makes everything else in systems programming and security make more sense.
+The skills here (reading datasheets, using oscilloscopes, reverse engineering binaries) form a foundation that makes everything else in systems programming and security make more sense.

@@ -1,6 +1,6 @@
 # My Neovim + Arch Linux Setup: A Minimalist Dev Environment
 
-There's a particular kind of developer who, instead of spinning up a new VM in 30 seconds, spends 6 hours reading the Arch Wiki at 2am getting their initramfs right. I am that developer. This is my setup — not a tutorial, but an explanation of *why* this stack makes me more productive.
+There's a particular kind of developer who, instead of spinning up a new VM in 30 seconds, spends 6 hours reading the Arch Wiki at 2am getting their initramfs right. I am that developer. This is my setup, not a tutorial, but an explanation of *why* this stack makes me more productive.
 
 ## Why Arch Linux?
 
@@ -16,7 +16,7 @@ Beyond education: Arch has the AUR (Arch User Repository), which means bleeding-
 
 ## Dotfiles Management
 
-I manage my dotfiles with a bare git repository — no symlink managers, no extra tooling:
+I manage my dotfiles with a bare git repository: no symlink managers, no extra tooling:
 
 ```bash
 # Initial setup
@@ -85,7 +85,7 @@ require("lspconfig").gopls.setup({})
 require("lspconfig").ts_ls.setup({})
 ```
 
-**nvim-cmp**: Completion engine. Sources: LSP, buffer, path, snippets. The difference between a good completion setup and a bad one is latency — nvim-cmp is fast enough that it never feels like it's in your way.
+**nvim-cmp**: Completion engine. Sources: LSP, buffer, path, snippets. The difference between a good completion setup and a bad one is latency, and nvim-cmp is fast enough that it never feels like it's in your way.
 
 **telescope.nvim**: Fuzzy finder. `<leader>ff` to find files, `<leader>fg` to grep, `<leader>fb` to switch buffers. With ripgrep as the backend it searches a large codebase instantly.
 
@@ -115,7 +115,7 @@ My most-used bindings:
 - `SUPER+SHIFT+1..9` → move window to workspace
 - `SUPER+h/j/k/l` → focus left/down/up/right (vim-style)
 
-With Hyprland's animation config, workspace switching has a smooth slide — it feels polished without sacrificing speed.
+With Hyprland's animation config, workspace switching has a smooth slide, and it feels polished without sacrificing speed.
 
 ## Terminal: Kitty
 
@@ -125,8 +125,8 @@ The killer feature: kitty's `kitten` system. `kitty +kitten diff` for side-by-si
 
 ## The Productivity Impact
 
-The honest answer: the productivity gain isn't in any single tool. It's in *friction reduction*. When your environment does exactly what you expect, when every operation has a keybinding, when your tools are fast enough to feel instantaneous — you stay in flow longer.
+The honest answer: the productivity gain isn't in any single tool. It's in *friction reduction*. When your environment does exactly what you expect, when every operation has a keybinding, when your tools are fast enough to feel instantaneous, you stay in flow longer.
 
 The deeper benefit is understanding. Knowing exactly what's running on your system, why, and how, makes you a better engineer. You stop treating your computer as a black box.
 
-The setup I've described took months to refine. If you're starting out, the ROI might not justify the investment right away. But if you're the kind of engineer who reads kernel source code for fun — Arch + Neovim is waiting for you.
+The setup I've described took months to refine. If you're starting out, the ROI might not justify the investment right away. But if you're the kind of engineer who reads kernel source code for fun, Arch + Neovim is waiting for you.

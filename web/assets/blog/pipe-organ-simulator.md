@@ -1,20 +1,20 @@
 # Building a Physical Pipe Organ Interface with Arduino and a Shift Register
 
-I've been playing pipe organ for a while, and at some point the gap between "I want to practice at home" and "I can afford a real pipe organ" became a software problem. This post is about building a physical manual (keyboard) interface for a pipe organ simulator — connecting real organ keys to software using an Arduino Pro Micro and a 74HC165 shift register.
+I've been playing pipe organ for a while, and at some point the gap between "I want to practice at home" and "I can afford a real pipe organ" became a software problem. This post is about building a physical manual (keyboard) interface for a pipe organ simulator, connecting real organ keys to software using an Arduino Pro Micro and a 74HC165 shift register.
 
 ## The Software Side: GrandOrgue and RustyPipes
 
 Before touching hardware, you need something to receive MIDI and produce organ sounds.
 
-**GrandOrgue** is the old reliable. It's an open-source pipe organ simulator that's been around for years, runs on Linux/Windows/macOS, and supports sample sets — recordings of real pipe organs that get mapped to MIDI notes. You can download free sample sets or buy professional ones. GrandOrgue receives MIDI input and plays back the samples with proper attack, sustain, and release envelopes. It's not glamorous software, but it works extremely well.
+**GrandOrgue** is the old reliable. It's an open-source pipe organ simulator that's been around for years, runs on Linux/Windows/macOS, and supports sample sets, recordings of real pipe organs that get mapped to MIDI notes. You can download free sample sets or buy professional ones. GrandOrgue receives MIDI input and plays back the samples with proper attack, sustain, and release envelopes. It's not glamorous software, but it works extremely well.
 
-**RustyPipes** is a newer project — a pipe organ simulator written in Rust. It's still evolving, but the architecture is interesting: it treats each pipe as an independent audio source with its own convolution reverb and wind model. The Rust codebase is clean and modular, which makes it a good project to study if you want to understand real-time audio programming. It also accepts MIDI input, so any interface that speaks MIDI will work with it.
+**RustyPipes** is a newer project: a pipe organ simulator written in Rust. It's still evolving, but the architecture is interesting: it treats each pipe as an independent audio source with its own convolution reverb and wind model. The Rust codebase is clean and modular, which makes it a good project to study if you want to understand real-time audio programming. It also accepts MIDI input, so any interface that speaks MIDI will work with it.
 
 For this project, either works. I used GrandOrgue for testing because the sample set support is mature.
 
 ## The Hardware: One Manual, 61 Keys
 
-A standard organ manual has 61 keys (5 octaves). Each key is essentially a switch — pressed or released. You need to read all 61 switch states as fast as possible and send MIDI note-on/note-off messages.
+A standard organ manual has 61 keys (5 octaves). Each key is essentially a switch, pressed or released. You need to read all 61 switch states as fast as possible and send MIDI note-on/note-off messages.
 
 **The problem:** the Arduino Pro Micro (ATmega32u4) has only ~20 I/O pins. 61 keys won't fit directly. You need a way to expand inputs.
 
@@ -34,7 +34,7 @@ The 74HC165 pinout:
 
 | Pin | Name | Function |
 |-----|------|----------|
-| 1  | SH/LD | Shift (HIGH) or Load (LOW) — latch parallel inputs |
+| 1  | SH/LD | Shift (HIGH) or Load (LOW), latch parallel inputs |
 | 2  | CLK | Clock input |
 | 3–6 | D3–D6 | Parallel data inputs |
 | 7  | D7 | Parallel data input |
@@ -69,7 +69,7 @@ Chip N Q7        --> Chip N+1 SER
 #define NUM_CHIPS 8
 #define NUM_KEYS  61
 #define MIDI_CH   0   /* MIDI channel 1 (zero-indexed) */
-#define BASE_NOTE 36  /* C2 — lowest key maps to MIDI note 36 */
+#define BASE_NOTE 36  /* C2, lowest key maps to MIDI note 36 */
 
 /* Store previous key states to detect changes */
 uint8_t prev_state[NUM_CHIPS] = {0};
@@ -146,7 +146,7 @@ void loop() {
 }
 ```
 
-The ATmega32u4 has native USB and the `MIDIUSB` library exposes it as a USB MIDI device — plug it into your computer and it shows up as a MIDI input. No drivers needed on Linux.
+The ATmega32u4 has native USB and the `MIDIUSB` library exposes it as a USB MIDI device: plug it into your computer and it shows up as a MIDI input. No drivers needed on Linux.
 
 ## Connecting to GrandOrgue
 
@@ -155,18 +155,18 @@ Once the Arduino is recognized as a MIDI device:
 1. Open GrandOrgue and load a sample set (the [Sonus Paradisi](https://www.sonusparadisi.cz/) free samples are a good start)
 2. Go to **Audio/MIDI Settings → MIDI Devices** and enable your Arduino MIDI device
 3. In the organ's MIDI configuration, assign the manual to the MIDI channel you set in the sketch (channel 1 in our case)
-4. Play a key — you should hear a pipe
+4. Play a key, you should hear a pipe
 
-For RustyPipes, the setup is similar — it reads from any MIDI input device via the system MIDI API (`alsa_midi` on Linux, `coremidi` on macOS).
+For RustyPipes, the setup is similar: it reads from any MIDI input device via the system MIDI API (`alsa_midi` on Linux, `coremidi` on macOS).
 
 ## Latency
 
-The scan loop runs at ~2000 Hz, so the worst-case key detection delay is 0.5ms. USB MIDI adds another ~1ms of latency. GrandOrgue's audio buffer adds a few more milliseconds depending on your JACK/ALSA settings. Total round-trip latency is typically 5–15ms with a tuned audio setup — perfectly playable.
+The scan loop runs at ~2000 Hz, so the worst-case key detection delay is 0.5ms. USB MIDI adds another ~1ms of latency. GrandOrgue's audio buffer adds a few more milliseconds depending on your JACK/ALSA settings. Total round-trip latency is typically 5–15ms with a tuned audio setup, perfectly playable.
 
 ## What's Next
 
-A single manual is a start. A real organ has two or three manuals plus a pedalboard. Each manual is an independent shift register chain on a separate MIDI channel. The pedalboard is 32 keys — just 4 more 74HC165 chips.
+A single manual is a start. A real organ has two or three manuals plus a pedalboard. Each manual is an independent shift register chain on a separate MIDI channel. The pedalboard is 32 keys, just 4 more 74HC165 chips.
 
-Stops (the register controls) are toggle switches — same circuit, different MIDI messages (typically program change or control change). Expression pedals are potentiometers read through the ADC.
+Stops (the register controls) are toggle switches: same circuit, different MIDI messages (typically program change or control change). Expression pedals are potentiometers read through the ADC.
 
 The whole thing ends up being a fairly compact PCB, a handful of chips, and a few hundred lines of C. And then you load a Gothic cathedral organ sample set and suddenly your living room sounds very different.

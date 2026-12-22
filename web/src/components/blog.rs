@@ -25,7 +25,7 @@ pub fn post_metadata() -> Vec<PostMeta> {
             slug: "firmware-hardware-hacking".to_string(),
             title: "From Silicon to Shell: Hardware & Firmware Hacking Fundamentals".to_string(),
             date: "2025-01-08".to_string(),
-            description: "UART, JTAG, SPI flash — how to extract and reverse engineer firmware from embedded devices. Practical guide with real tooling.".to_string(),
+            description: "UART, JTAG, SPI flash: how to extract and reverse engineer firmware from embedded devices. Practical guide with real tooling.".to_string(),
             read_time: "9 min read".to_string(),
         },
         PostMeta {
