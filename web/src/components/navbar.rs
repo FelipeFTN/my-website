@@ -18,10 +18,12 @@ pub fn NavBar() -> Element {
                 div { class: "navbar-brand",
                     Link { to: Route::About {},
                         div { class: "brand-content",
-                            img {
-                                src: "https://avatars.githubusercontent.com/u/80127749?v=4",
-                                class: "brand-avatar",
-                                alt: "Felipe Tenório"
+                            div { class: "brand-avatar-wrap",
+                                img {
+                                    src: "https://avatars.githubusercontent.com/u/80127749?v=4",
+                                    class: "brand-avatar",
+                                    alt: "Felipe Tenório"
+                                }
                             }
                             div {
                                 span { class: "brand-name", "Felipe Tenório" }
