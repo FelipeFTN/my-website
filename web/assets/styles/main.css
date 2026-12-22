@@ -145,18 +145,25 @@ a:hover {
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  animation: avatar-orbit 3.5s linear infinite;
+  animation:
+    avatar-sway 3.2s ease-in-out infinite,
+    avatar-hue 6.4s ease-in-out infinite;
 }
 
 .brand-avatar-wrap::after {
   content: "";
   position: absolute;
-  inset: 4px;
+  inset: -4px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(203, 166, 247, 0.45), transparent 70%);
-  filter: blur(6px);
-  opacity: 0.5;
-  animation: avatar-wave 2.4s ease-in-out infinite;
+  background: radial-gradient(
+    circle,
+    rgba(203, 166, 247, 0.65) 0%,
+    rgba(160, 120, 255, 0.3) 45%,
+    transparent 70%
+  );
+  filter: blur(8px);
+  opacity: 0;
+  animation: avatar-emit 2.8s ease-in-out infinite;
   z-index: 0;
 }
 
@@ -167,20 +174,31 @@ a:hover {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(203, 166, 247, 0.35);
 }
 
-@keyframes avatar-orbit {
-  to { transform: rotate(360deg); }
+@keyframes avatar-sway {
+  0%, 100% { transform: rotate(-18deg) scale(0.97); }
+  25% { transform: rotate(4deg) scale(1.05); }
+  50% { transform: rotate(18deg) scale(0.97); }
+  75% { transform: rotate(-4deg) scale(1.05); }
 }
 
-@keyframes avatar-wave {
-  0%, 100% { opacity: 0.35; transform: scale(0.92); }
-  50% { opacity: 0.85; transform: scale(1.1); }
+@keyframes avatar-hue {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(-65deg); }
+}
+
+@keyframes avatar-emit {
+  0% { opacity: 0; transform: scale(0.85); }
+  50% { opacity: 0.9; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.35); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .brand-avatar-wrap::before,
   .brand-avatar-wrap::after { animation: none; }
+  .brand-avatar-wrap::after { opacity: 0.4; transform: scale(1); }
 }
 
 .brand-name {
