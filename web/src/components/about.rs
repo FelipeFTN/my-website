@@ -153,7 +153,7 @@ pub fn About() -> Element {
                         div { class: "edu-dot edu-dot-red" }
                         div {
                             div { class: "edu-name", "FIAP" }
-                            div { class: "edu-detail", "Computer Science (2027-2031)" }
+                            div { class: "edu-detail", "Computer Science" }
                             div { class: "edu-status", "currently enrolled" }
                         }
                     }
