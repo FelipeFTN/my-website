@@ -27,6 +27,7 @@ pub fn Projects() -> Element {
                                 stargazers_count: 0,
                                 forks_count: 0,
                                 language: "NoLanguage".to_string(),
+                                html_url: String::new(),
                             }
                         ],
                     }
@@ -56,6 +57,7 @@ pub fn Projects() -> Element {
                                 stargazers_count: 0,
                                 forks_count: 0,
                                 language: "NoLanguage".to_string(),
+                                html_url: String::new(),
                             }
                         ],
                     }

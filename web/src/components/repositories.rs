@@ -76,7 +76,11 @@ pub fn Repositories() -> Element {
 
 #[component]
 fn RepoItem(repo: MyRepositoriesData) -> Element {
-    let url = format!("https://github.com/{}/{}", repo.repo_owner, repo.name);
+    let url = if repo.html_url.is_empty() {
+        format!("https://github.com/{}/{}", repo.repo_owner, repo.name)
+    } else {
+        repo.html_url.clone()
+    };
     let language_url = format!("https://github.com/topics/{}", repo.language.to_lowercase().replace("+", "p"));
     let stars_url = format!("https://github.com/{}/{}/stargazers", repo.repo_owner, repo.name);
     let forks_url = format!("https://github.com/{}/{}/forks", repo.repo_owner, repo.name);

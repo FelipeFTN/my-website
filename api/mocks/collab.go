@@ -14,6 +14,15 @@ func ListCollabRepositories() []models.RepositoryResponse {
 			URL:             "https://github.com/dunst-project/dunst",
 		},
 		{
+			Name:            "grandorgue",
+			RepoOwner:       "GrandOrgue",
+			Description:     "GrandOrgue software",
+			StargazersCount: 291,
+			ForksCount:      71,
+			Language:        "C++",
+			URL:             "https://github.com/GrandOrgue/grandorgue/pull/2656",
+		},
+		{
 			Name:            "commitgpt",
 			RepoOwner:       "loadfms",
 			Description:     "CommitGPT is a command-line tool that generates a commit message based on the changes in the git diff, following the conventional commits standard.",
