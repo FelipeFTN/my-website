@@ -1,5 +1,4 @@
 #![allow(non_snake_case)]
-#![allow(unused_imports)]
 
 use dioxus::prelude::*;
 use dioxus_logger::tracing::error;
@@ -10,46 +9,19 @@ static FORK_ICON: Asset = asset!("/assets/fork.svg");
 
 #[component]
 pub fn Repositories() -> Element {
-    let mut repositories = use_signal(|| vec![]);
-    let mut contr_repositories = use_signal(|| vec![]);
-
-    let repos = move |_| {
-        spawn(async move {
-            let resp = get_my_repositories()
-                .await
-                .unwrap_or_else(|e| {
-                    error!("failed to get my repositories: {:?}", e);
-                    MyRepositories {
-                        message: "failed to get my repositories".to_string(),
-                        status: false,
-                        data: vec![],
-                    }
-                });
-            repositories.set(resp.data);
+    let repositories = get_my_repositories()
+        .map(|r| r.data)
+        .unwrap_or_else(|e| {
+            error!("failed to get my repositories: {:?}", e);
+            vec![]
         });
-    };
-    if repositories.len() == 0 {
-        repos("Fetch repositories");
-    }
 
-    let contr_repos = move |_| {
-        spawn(async move {
-            let resp = get_contributed_repositories()
-                .await
-                .unwrap_or_else(|e| {
-                    error!("failed to get contributed repositories: {:?}", e);
-                    MyRepositories {
-                        message: "failed to get contributed repositories".to_string(),
-                        status: false,
-                        data: vec![],
-                    }
-                });
-            contr_repositories.set(resp.data);
+    let contr_repositories = get_contributed_repositories()
+        .map(|r| r.data)
+        .unwrap_or_else(|e| {
+            error!("failed to get contributed repositories: {:?}", e);
+            vec![]
         });
-    };
-    if contr_repositories.len() == 0 {
-        contr_repos("Fetch contributed repositories");
-    }
 
     rsx! {
         div { class: "repositories fade-in",

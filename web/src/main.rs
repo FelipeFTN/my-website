@@ -1,8 +1,7 @@
 #![allow(non_snake_case)]
-#![allow(unused_imports)]
 
 use dioxus::prelude::*;
-use dioxus_logger::tracing::{Level, info};
+use dioxus_logger::tracing::Level;
 
 mod integrations;
 mod components;
