@@ -8,6 +8,7 @@ mod integrations;
 mod components;
 
 static CSS: Asset = asset!("/assets/styles/main.css");
+static FAVICON: Asset = asset!("/assets/favicon.ico");
 
 #[derive(Clone, Routable, Debug, PartialEq)]
 enum Route {
@@ -33,6 +34,7 @@ fn main() {
 fn App() -> Element {
     rsx! {
         document::Stylesheet { href: CSS }
+        document::Link { rel: "icon", r#type: "image/x-icon", href: FAVICON }
         Router::<Route> {}
     }
 }
